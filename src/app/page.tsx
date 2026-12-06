@@ -279,8 +279,9 @@ export default function Home() {
               variants={fadeUp}
               className="mt-8 text-center text-sm text-zinc-500 max-w-xl mx-auto"
             >
-              Every project&apos;s different. We&apos;ll figure out what makes
-              sense on a quick call, not a fixed price sheet.
+              Custom tool builds are quoted per project on a quick call, not
+              from a fixed price sheet. The media packages further down have
+              starting prices.
             </motion.p>
           </div>
         </section>

@@ -113,26 +113,8 @@ export const products: Product[] = [
     },
     cta: { label: "View the build", href: "/launchqueue" },
   },
-  {
-    // TODO(needs-target): no page or external link exists for StoryForge yet, so
-    // this card renders unlinked. Add `href` (and `cta.href`) once there is
-    // somewhere for "View the build" to point.
-    slug: "storyforge",
-    name: "StoryForge",
-    blurb:
-      "A story generation tool that turns a premise into a full narrative, complete with accompanying video. Built for writers and creators who want to prototype a story fast, without starting from a blank page.",
-    status: "example",
-    icon: Sparkles,
-    accent: {
-      card: "hover:border-amber-500/20 hover:bg-amber-500/[0.02]",
-      iconWrap:
-        "bg-amber-500/10 border-amber-500/15 group-hover:bg-amber-500/15",
-      icon: "text-amber-400",
-      tagline: "text-amber-400",
-      linkHover: "group-hover:text-amber-400",
-    },
-    cta: { label: "View the build" },
-  },
+  // StoryForge (story + video generation example) is hidden: it had no page or link, so its card
+  // was a dead end. Restore it from git history (commit before "Tidy homepage") once it has a target.
   {
     slug: "lyric-sync",
     name: "Lyric Sync",

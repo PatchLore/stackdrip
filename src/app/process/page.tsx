@@ -52,9 +52,14 @@ export default function ProcessPage() {
       <section>
         <h2 className="font-semibold text-lg mb-4">6. Current Projects</h2>
         <ul className="list-disc list-inside text-slate-400 space-y-2">
-          <li>Aura Studio, AI Creative Engine for unique art styles and character blends</li>
-          <li>LeakScanner, Automated scans for leaked API keys and secrets</li>
-          <li>AI Cost Explainer, Visualize and explain AI tool spending with actionable insights</li>
+          <li>
+            <a href="/ebay-profit-guardian" className="text-cyan-400 hover:underline">eBay Profit Guardian</a>
+            , a free Chrome extension that shows eBay UK sellers their real profit after fees, item cost and postage
+          </li>
+          <li>
+            <a href="https://stackdrip.gumroad.com/l/aurastudio" target="_blank" rel="noopener noreferrer" className="text-cyan-400 hover:underline">Aura Studio</a>
+            , AI Creative Engine for unique art styles and character blends
+          </li>
         </ul>
       </section>
     </div>
