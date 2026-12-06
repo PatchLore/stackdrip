@@ -22,7 +22,11 @@ export const OG_IMAGE = {
   alt: "StackDrip — Custom tools for creators, built solo.",
 };
 
-/** Checkout for eBay Profit Guardian — the only purchasable product. */
+/** eBay Profit Guardian (UK) on the Chrome Web Store — the free install. */
+export const CHROME_STORE_EBAY_URL =
+  "https://chromewebstore.google.com/detail/ebay-profit-guardian-uk/kfgblnlfbkngehkgcafpgngmmbkfonie";
+
+/** Checkout for eBay Profit Guardian Pro — the only purchasable product. */
 export const GUMROAD_EBAY_URL =
   "https://stackdrip.gumroad.com/l/ebayprofitguardian?wanted=true";
 

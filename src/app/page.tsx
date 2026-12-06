@@ -350,22 +350,54 @@ export default function Home() {
                     <p className="text-sm text-zinc-500 leading-relaxed mb-6">
                       {product.blurb}
                     </p>
-                    <div
-                      className={`flex items-center gap-2 text-sm ${
-                        product.cta.href
-                          ? `text-zinc-400 transition-colors ${product.accent.linkHover}`
-                          : "text-zinc-600"
-                      }`}
-                    >
-                      {product.cta.label}
-                      {product.cta.href && (
-                        <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    <div className="flex items-center gap-x-5 gap-y-2 flex-wrap">
+                      <div
+                        className={`flex items-center gap-2 text-sm ${
+                          product.cta.href
+                            ? `text-zinc-400 transition-colors ${product.accent.linkHover}`
+                            : "text-zinc-600"
+                        }`}
+                      >
+                        {product.cta.label}
+                        {product.cta.href && (
+                          <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                        )}
+                      </div>
+                      {product.secondaryCta && (
+                        <a
+                          href={product.secondaryCta.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`relative z-10 text-sm font-medium underline underline-offset-4 decoration-white/20 hover:decoration-current ${product.accent.tagline}`}
+                        >
+                          {product.secondaryCta.label}
+                        </a>
                       )}
                     </div>
                   </>
                 );
 
                 const cardClass = `group relative p-8 rounded-2xl border border-white/[0.06] bg-[#0c0c0f] transition-all duration-300 block ${product.accent.card}`;
+
+                // A card with its own extra link can't be one big <a> (links can't nest),
+                // so it gets a full-size overlay link behind the content instead.
+                if (product.href && product.secondaryCta) {
+                  return (
+                    <motion.div
+                      key={product.slug}
+                      variants={fadeUp}
+                      custom={i}
+                      className={cardClass}
+                    >
+                      <a
+                        href={product.href}
+                        aria-label={product.name}
+                        className="absolute inset-0 rounded-2xl"
+                      />
+                      {inner}
+                    </motion.div>
+                  );
+                }
 
                 return product.href ? (
                   <motion.a

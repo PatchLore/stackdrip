@@ -1,5 +1,5 @@
 import { AudioLines, Bot, Clapperboard, Gamepad2, Repeat, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { GUMROAD_EBAY_URL } from "@/lib/site";
+import { CHROME_STORE_EBAY_URL, GUMROAD_EBAY_URL } from "@/lib/site";
 
 /**
  * `active`  — a live, purchasable product.
@@ -47,6 +47,11 @@ export interface Product {
     href?: string;
     external?: boolean;
   };
+  /** Optional extra link shown on the card (e.g. a direct install link). Opens in a new tab. */
+  secondaryCta?: {
+    label: string;
+    href: string;
+  };
 }
 
 /** Render order. Reorder this array to reorder the homepage strip. */
@@ -54,9 +59,9 @@ export const products: Product[] = [
   {
     slug: "ebay-profit-guardian",
     name: "eBay Profit Guardian",
-    tagline: "True Profit Calculator for eBay Sellers",
+    tagline: "Real Profit Calculator for eBay UK Sellers",
     blurb:
-      "A real profit calculator for eBay sellers. Auto-pulls fees, shipping, and processing costs so sellers know their actual margin before they list.",
+      "A free Chrome extension for eBay UK sellers. Reads the price and postage from any eBay.co.uk listing, applies current eBay UK fees, and shows real profit, margin, ROI and break-even once you add your item cost.",
     href: "/ebay-profit-guardian",
     status: "active",
     icon: Search,
@@ -67,7 +72,8 @@ export const products: Product[] = [
       tagline: "text-cyan-400",
       linkHover: "group-hover:text-cyan-400",
     },
-    cta: { label: "Get Lifetime Access", href: "/ebay-profit-guardian" },
+    cta: { label: "See how it works", href: "/ebay-profit-guardian" },
+    secondaryCta: { label: "Add to Chrome — free", href: CHROME_STORE_EBAY_URL },
   },
   {
     slug: "spotbid",

@@ -6,7 +6,6 @@ import {
   Calculator,
   Eye,
   ScrollText,
-  Sliders,
   ArrowRight,
   Zap,
   Star,
@@ -24,7 +23,7 @@ import {
   Percent,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { GUMROAD_EBAY_URL } from "@/lib/site";
+import { CHROME_STORE_EBAY_URL, GUMROAD_EBAY_URL } from "@/lib/site";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -39,6 +38,36 @@ const stagger = {
   visible: { transition: { staggerChildren: 0.12 } },
 };
 
+const primaryButtonClass =
+  "bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl px-8 h-12 text-base shadow-xl shadow-cyan-500/20 hover:shadow-cyan-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]";
+
+const secondaryButtonClass =
+  "bg-transparent hover:bg-cyan-500/10 text-cyan-300 hover:text-cyan-200 font-semibold rounded-xl px-6 h-12 text-base border border-cyan-500/30 hover:border-cyan-400/50 transition-all";
+
+/** Primary install button: free on the Chrome Web Store. */
+function AddToChromeButton() {
+  return (
+    <Button asChild size="lg" className={primaryButtonClass}>
+      <a href={CHROME_STORE_EBAY_URL} target="_blank" rel="noopener noreferrer">
+        Add to Chrome — it&apos;s free
+        <ArrowRight className="w-4 h-4 ml-1" />
+      </a>
+    </Button>
+  );
+}
+
+/** Secondary button: Pro checkout on Gumroad. */
+function UpgradeToProButton() {
+  return (
+    <Button asChild size="lg" className={secondaryButtonClass}>
+      <a href={GUMROAD_EBAY_URL} target="_blank" rel="noopener noreferrer">
+        <Crown className="w-4 h-4 mr-1" />
+        Upgrade to Pro
+      </a>
+    </Button>
+  );
+}
+
 function EbayMockup() {
   return (
     <div className="relative w-full max-w-sm mx-auto">
@@ -51,7 +80,7 @@ function EbayMockup() {
             <div className="w-2.5 h-2.5 rounded-full bg-green-500/70" />
           </div>
           <span className="text-xs text-zinc-500 font-mono ml-2">
-            ebay.com/itm/265843...
+            ebay.co.uk/itm/265843...
           </span>
         </div>
 
@@ -66,7 +95,7 @@ function EbayMockup() {
                 £219.99
               </p>
               <p className="text-[10px] text-zinc-500 mt-0.5">
-                + £3.99 shipping
+                + £3.99 postage
               </p>
             </div>
           </div>
@@ -80,20 +109,20 @@ function EbayMockup() {
             </div>
             <div className="space-y-1.5">
               <div className="flex justify-between text-[11px]">
-                <span className="text-zinc-500">eBay Fees (13.25%)</span>
-                <span className="text-zinc-300">-£29.15</span>
+                <span className="text-zinc-500">eBay fees (12.9% + 0.35% + 40p)</span>
+                <span className="text-zinc-300">-£30.08</span>
               </div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-zinc-500">Payment Processing</span>
-                <span className="text-zinc-300">-£6.72</span>
+                <span className="text-zinc-500">Item cost</span>
+                <span className="text-zinc-300">-£150.00</span>
               </div>
               <div className="flex justify-between text-[11px]">
-                <span className="text-zinc-500">Packaging & Postage</span>
-                <span className="text-zinc-300">-£4.50</span>
+                <span className="text-zinc-500">Postage cost</span>
+                <span className="text-zinc-300">-£3.20</span>
               </div>
               <div className="border-t border-cyan-500/20 pt-1.5 flex justify-between text-[11px] font-semibold">
-                <span className="text-cyan-400">Estimated Profit</span>
-                <span className="text-emerald-400">£78.63</span>
+                <span className="text-cyan-400">Real Profit</span>
+                <span className="text-emerald-400">£40.70</span>
               </div>
             </div>
           </div>
@@ -158,7 +187,7 @@ export default function EbayProfitGuardianPage() {
                 <motion.div variants={fadeUp} custom={0}>
                   <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-cyan-500/20 bg-cyan-500/[0.06] text-cyan-400 text-xs font-medium mb-6">
                     <Star className="w-3 h-3" />
-                    Chrome Extension for eBay Sellers
+                    Free Chrome Extension for eBay UK Sellers
                   </span>
                 </motion.div>
 
@@ -178,9 +207,10 @@ export default function EbayProfitGuardianPage() {
                   custom={2}
                   className="mt-6 text-lg text-zinc-400 leading-relaxed max-w-xl mx-auto lg:mx-0"
                 >
-                  eBay Profit Guardian calculates your true margin by
-                  auto-scraping fees, shipping, and processing costs from any UK
-                  or US listing — right in your browser.
+                  eBay Profit Guardian reads the price and postage from any
+                  eBay.co.uk listing and applies current eBay UK fees. Add your
+                  item cost and see your real profit, margin, ROI and break-even
+                  price — right in your browser.
                 </motion.p>
 
                 <motion.div
@@ -188,24 +218,16 @@ export default function EbayProfitGuardianPage() {
                   custom={3}
                   className="mt-8 flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
                 >
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl px-8 h-12 text-base shadow-xl shadow-cyan-500/20 hover:shadow-cyan-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
-                  >
-                    <a
-                      href={GUMROAD_EBAY_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Get Lifetime Access
-                      <ArrowRight className="w-4 h-4 ml-1" />
-                    </a>
-                  </Button>
-                  <span className="text-sm text-zinc-500">
-                    &pound;14.99 lifetime — no subs
-                  </span>
+                  <AddToChromeButton />
+                  <UpgradeToProButton />
                 </motion.div>
+                <motion.p
+                  variants={fadeUp}
+                  custom={3}
+                  className="mt-3 text-sm text-zinc-500 text-center lg:text-left"
+                >
+                  UK only &middot; Pro is &pound;14.99 one-off, lifetime access
+                </motion.p>
 
                 <motion.div
                   variants={fadeUp}
@@ -214,15 +236,15 @@ export default function EbayProfitGuardianPage() {
                 >
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500" />
-                    Pay once
+                    Free to install
                   </span>
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500" />
-                    No subscription
+                    Current eBay UK fees
                   </span>
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="w-3.5 h-3.5 text-cyan-500" />
-                    Lifetime updates
+                    Pro: pay once, no subscription
                   </span>
                 </motion.div>
               </div>
@@ -266,9 +288,9 @@ export default function EbayProfitGuardianPage() {
                 custom={1}
                 className="text-3xl sm:text-4xl font-bold tracking-tight text-white"
               >
-                Built for Serious{" "}
+                Built for{" "}
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-cyan-300">
-                  eBay Sellers.
+                  eBay UK Sellers.
                 </span>
               </motion.h2>
               <motion.p
@@ -291,33 +313,33 @@ export default function EbayProfitGuardianPage() {
               {[
                 {
                   icon: Search,
-                  title: "Instant Auto-Scrape",
+                  title: "Reads the Listing for You",
                   description:
-                    "Pulls price and shipping directly from the eBay page DOM. One click and your profit is calculated — no manual data entry required.",
+                    "Pulls the £ price and postage straight from any eBay.co.uk listing. Variation listings wait for you to pick a variation, auctions use the current bid, and postage is never assumed to be free.",
                 },
                 {
                   icon: Calculator,
-                  title: "Accurate Fee Math",
+                  title: "Current eBay UK Fees",
                   description:
-                    "Factors in eBay Final Value Fees, payment processing charges, and packaging costs. Every deduction accounted for with precision.",
+                    "Business sellers: final value fee (12.9%, or 11.9% for Clothes, Shoes & Accessories), 0.35% regulatory fee and the per-order fee, on item price plus postage. Private sellers: £0. No separate payment fee — eBay's fees already include it.",
+                },
+                {
+                  icon: Percent,
+                  title: "Real Profit & Break-Even",
+                  description:
+                    "Add what you paid and what postage costs you to see real profit, margin, ROI and the lowest price you can sell at without losing money.",
                 },
                 {
                   icon: Eye,
                   title: "Floating Widget",
                   description:
-                    "See a profit summary right on the eBay page without opening the popup. Your margin at a glance, always visible as you browse.",
+                    "See the fees and your profit before item cost right on the eBay page, without opening the popup.",
                 },
                 {
                   icon: ScrollText,
-                  title: "Unlimited History (Pro)",
+                  title: "History, CSV & Bulk (Pro)",
                   description:
-                    "Track all your calculated flips with full history. Free tier caps at 5 records — Pro unlocks unlimited storage of every calculation.",
-                },
-                {
-                  icon: Sliders,
-                  title: "Custom Fee Rates (Pro)",
-                  description:
-                    "Adjust percentages to match your specific eBay store tier. If you have a Top Rated or Anchor store, your real fees differ — now your calculator does too.",
+                    "Free keeps your last 5 sales. Pro keeps up to 500, exports them to CSV, and analyses several listings at once.",
                 },
                 {
                   icon: Shield,
@@ -392,15 +414,15 @@ export default function EbayProfitGuardianPage() {
                   icon: Search,
                   title: "Browse eBay",
                   description:
-                    "Visit any UK or US eBay listing page as you normally would. The extension detects product pages automatically — no setup required.",
-                  detail: "Works on any listing",
+                    "Visit any eBay.co.uk listing as you normally would. The extension picks up the price and postage automatically — no setup required.",
+                  detail: "eBay UK listings",
                 },
                 {
                   step: "02",
                   icon: Eye,
                   title: "See Your Profit",
                   description:
-                    "A floating widget shows your estimated profit margin in real time. All fees, shipping, and processing costs are calculated instantly from the page data.",
+                    "A floating widget shows the eBay fees straight away. Open the popup, add your item cost and postage cost, and get your real profit, margin, ROI and break-even price.",
                   detail: "Instant calculation",
                 },
                 {
@@ -408,8 +430,8 @@ export default function EbayProfitGuardianPage() {
                   icon: Crown,
                   title: "Flip with Confidence",
                   description:
-                    "Know exactly what you'll walk away with before you buy. Track your flips, adjust fee rates for your store tier, and protect your margins forever.",
-                  detail: "&pound;14.99 lifetime",
+                    "Know what you'll walk away with before you buy or list. Pick private or business, adjust fee rates to match your account, and save your flips.",
+                  detail: "Free · Pro £14.99 one-off",
                 },
               ].map((item, i) => (
                 <motion.div
@@ -498,23 +520,23 @@ export default function EbayProfitGuardianPage() {
                     <span className="text-5xl font-bold text-white">
                       &pound;14.99
                     </span>
-                    <span className="text-zinc-500 ml-2">one-time</span>
+                    <span className="text-zinc-500 ml-2">one-off</span>
                   </div>
 
                   <p className="text-zinc-400 mb-8 max-w-xs mx-auto">
-                    Pay once, protect your margins forever. No subscriptions, no
-                    upsells, no hidden fees.
+                    The calculator is free. Pro is a one-off upgrade: no
+                    subscriptions, no upsells, no hidden fees.
                   </p>
 
                   <ul className="space-y-3 mb-8 text-left max-w-xs mx-auto">
                     {[
-                      "Instant auto-scrape on any eBay listing",
-                      "Accurate fee math for UK & US listings",
-                      "Floating profit widget on eBay pages",
-                      "Free tier: 5 history records",
-                      "Pro: Unlimited flip tracking",
-                      "Pro: Custom fee rates for your store tier",
-                      "Lifetime updates & support",
+                      "Free: reads price & postage from any eBay.co.uk listing",
+                      "Free: current eBay UK fees, private & business sellers",
+                      "Free: real profit, margin, ROI & break-even",
+                      "Free: floating widget & 5 history records",
+                      "Pro: history up to 500 records",
+                      "Pro: CSV export & bulk analysis",
+                      "Pro: lifetime access & priority support",
                     ].map((item) => (
                       <li
                         key={item}
@@ -526,20 +548,10 @@ export default function EbayProfitGuardianPage() {
                     ))}
                   </ul>
 
-                  <Button
-                    asChild
-                    size="lg"
-                    className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl px-10 h-13 text-base shadow-xl shadow-cyan-500/20 hover:shadow-cyan-400/30 transition-all hover:scale-[1.02] active:scale-[0.98] w-full sm:w-auto"
-                  >
-                    <a
-                      href={GUMROAD_EBAY_URL}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      Get Lifetime Access
-                      <ArrowRight className="w-4 h-4 ml-1" />
-                    </a>
-                  </Button>
+                  <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+                    <AddToChromeButton />
+                    <UpgradeToProButton />
+                  </div>
                 </div>
               </motion.div>
             </motion.div>
@@ -570,28 +582,17 @@ export default function EbayProfitGuardianPage() {
                 custom={1}
                 className="relative mt-4 text-zinc-400 max-w-xl mx-auto"
               >
-                Install eBay Profit Guardian today. Know your exact margin on
-                every listing — &pound;14.99 lifetime, no subscriptions.
+                Install eBay Profit Guardian free and know your real profit on
+                every eBay UK listing. Pro is &pound;14.99 one-off, lifetime
+                access.
               </motion.p>
               <motion.div
                 variants={fadeUp}
                 custom={2}
-                className="relative mt-8"
+                className="relative mt-8 flex flex-col sm:flex-row items-center justify-center gap-3"
               >
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-cyan-500 hover:bg-cyan-400 text-black font-semibold rounded-xl px-8 h-12 text-base shadow-xl shadow-cyan-500/20 hover:shadow-cyan-400/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
-                >
-                  <a
-                    href={GUMROAD_EBAY_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    Get Lifetime Access
-                    <ArrowRight className="w-4 h-4 ml-1" />
-                  </a>
-                </Button>
+                <AddToChromeButton />
+                <UpgradeToProButton />
               </motion.div>
             </motion.div>
           </div>

@@ -3,7 +3,7 @@ import { OG_IMAGE, SITE_NAME, SITE_URL } from "@/lib/site";
 
 const title = "eBay Profit Guardian — Know Your Exact Profit on Every Sale";
 const description =
-  "A Chrome extension that auto-scrapes eBay fees, shipping and processing costs to show your true margin on any UK or US listing. £14.99 once, lifetime.";
+  "A free Chrome extension for eBay UK sellers. Reads the price and postage from any eBay.co.uk listing, applies current eBay UK fees, and shows your real profit, margin, ROI and break-even price. Optional Pro: £14.99 one-off.";
 
 // Uses the site-wide card from src/app/opengraph-image.tsx. A route that
 // declares its own `openGraph` object replaces the parent's entirely, so the
