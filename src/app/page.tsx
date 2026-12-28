@@ -404,6 +404,10 @@ export default function Home() {
                   <motion.a
                     key={product.slug}
                     href={product.href}
+                    {...(product.cta.external && {
+                      target: "_blank",
+                      rel: "noopener",
+                    })}
                     variants={fadeUp}
                     custom={i}
                     className={cardClass}

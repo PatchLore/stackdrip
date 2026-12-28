@@ -30,6 +30,12 @@ export const CHROME_STORE_EBAY_URL =
 export const GUMROAD_EBAY_URL =
   "https://stackdrip.gumroad.com/l/ebayprofitguardian?wanted=true";
 
+/** Drawn Song: my music video studio, on its own site. */
+export const DRAWN_SONG_URL = "https://drawnsong.com";
+
+/** YouTube channel made with Founder Delusion Studio. */
+export const FOUNDER_DELUSION_URL = "https://www.youtube.com/@FounderDelusion";
+
 export const CONTACT_EMAIL = "support@stackdrip.dev";
 
 export const TWITTER_HANDLE = "stackdrip";

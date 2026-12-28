@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { DRAWN_SONG_URL } from "@/lib/site";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -126,14 +127,14 @@ export function CreatorMedia() {
           variants={fadeUp}
           className="mt-8 text-center text-sm text-zinc-500 max-w-xl mx-auto"
         >
-          Musician? Lyric videos, teasers and Spotify Canvas loops live at{" "}
+          Musician? Lyric videos, music videos and Shorts live at{" "}
           <a
-            href="https://www.silverscentsongs.store/#visuals"
+            href={DRAWN_SONG_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="text-zinc-300 underline underline-offset-4 hover:text-white transition-colors"
           >
-            Silverscent Songs
+            Drawn Song
           </a>
           .
         </motion.p>
