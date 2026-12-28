@@ -1,5 +1,5 @@
 import { AudioLines, Bot, Clapperboard, Gamepad2, Repeat, Search, Sparkles, type LucideIcon } from "lucide-react";
-import { CHROME_STORE_EBAY_URL, GUMROAD_EBAY_URL } from "@/lib/site";
+import { CHROME_STORE_EBAY_URL, DRAWN_SONG_URL, FOUNDER_DELUSION_URL, GUMROAD_EBAY_URL } from "@/lib/site";
 
 /**
  * `active`  — a live, purchasable product.
@@ -116,12 +116,12 @@ export const products: Product[] = [
   // StoryForge (story + video generation example) is hidden: it had no page or link, so its card
   // was a dead end. Restore it from git history (commit before "Tidy homepage") once it has a target.
   {
-    slug: "lyric-sync",
-    name: "Lyric Sync",
-    tagline: "Lyrics timed to the actual vocal",
+    slug: "drawn-song",
+    name: "Drawn Song",
+    tagline: "Lyric and music videos for musicians",
     blurb:
-      "Speech recognition plus onset detection that pins every lyric word to the moment it's sung, then renders word-by-word kinetic lyric videos. Built for my own music releases.",
-    status: "example",
+      "My video studio for independent musicians. Lyric videos, story videos and AI singer performance videos made around your song, plus vertical Shorts for Reels and TikTok. From £79.",
+    status: "active",
     icon: AudioLines,
     accent: {
       card: "hover:border-sky-500/20 hover:bg-sky-500/[0.02]",
@@ -130,8 +130,8 @@ export const products: Product[] = [
       tagline: "text-sky-400",
       linkHover: "group-hover:text-sky-400",
     },
-    href: "#media",
-    cta: { label: "See it in Creator media", href: "#media" },
+    href: DRAWN_SONG_URL,
+    cta: { label: "Visit drawnsong.com", href: DRAWN_SONG_URL, external: true },
   },
   {
     slug: "loop-studio",
@@ -168,10 +168,11 @@ export const products: Product[] = [
     },
     href: "#media",
     cta: { label: "See it in Creator media", href: "#media" },
+    secondaryCta: { label: "Watch on YouTube", href: FOUNDER_DELUSION_URL },
   },
 ];
 
-/** The single purchasable product, for checkout links. */
+/** The product sold through Gumroad, for checkout links. */
 export const activeProduct = {
   ...products.find((p) => p.slug === "ebay-profit-guardian")!,
   checkoutUrl: GUMROAD_EBAY_URL,
